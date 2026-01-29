@@ -1,7 +1,6 @@
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -18,9 +17,12 @@ public class Main {
         myList.add(21);
 
 
+        long startTime = System.nanoTime();
+        System.out.println(quickSortRecursive(myList));
+        long endTime = System.nanoTime();
+        long duration = endTime - startTime;
 
-        System.out.print(quickSortRecursive(myList));
-
+        System.out.println("It took %d nanosec to sort with recursive quicksort algorithm".formatted(duration));
 
     }
 
@@ -31,13 +33,35 @@ public class Main {
             return listToBeSorted;
         }
 
+        Integer pivot;
 
         List<Integer> smallerThanPivot = new ArrayList<>();
         List<Integer> sameAsPivot = new ArrayList<>();
         List<Integer> largerThanPivot = new ArrayList<>();
 
+        // -----> Last item on the list as pivot:
+        // pivot = listToBeSorted.get(listToBeSorted.size() -1);
 
-        Integer pivot = listToBeSorted.get(listToBeSorted.size() -1);
+        // -----> Random pivot:
+        // Random random = new Random();
+        // pivot = listToBeSorted.get(random.nextInt(listToBeSorted.size()));
+
+
+        // -----> Median of three as pivot:
+        Integer firstElement = listToBeSorted.get(0);
+        Integer lastElement = listToBeSorted.get(listToBeSorted.size() - 1);
+        Integer middleElement = listToBeSorted.get(listToBeSorted.size() / 2);
+
+        List<Integer> threeToFindMedian = new ArrayList<>();
+        threeToFindMedian.add(firstElement);
+        threeToFindMedian.add(lastElement);
+        threeToFindMedian.add(middleElement);
+
+        Collections.sort(threeToFindMedian);
+        System.out.println("The three items to find the median are here as sorted: " + threeToFindMedian);
+        pivot = threeToFindMedian.get(1);
+
+        System.out.println("pivot is: " + pivot);
 
         for (Integer element : listToBeSorted) {
             if (element < pivot) {
@@ -54,6 +78,7 @@ public class Main {
         quicksortRecursivelySortedList.addAll(quickSortRecursive(largerThanPivot));
 
         return quicksortRecursivelySortedList;
+
+
     }
 }
-

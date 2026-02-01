@@ -33,7 +33,7 @@ public class Main {
 
 
 
-        System.out.println("Select input size: \n A) 100 \n B) 1.000 \n C) 10.000 \n D) 100.000 \n E) 1.000.000");
+        System.out.println("Select input size: \n A) 100 \n B) 1.000 \n C) 10.000 \n D) 100.000 \n E) 1.000.000 \n F)TESTING 5");
         String inputSizeSelection = scanner.nextLine();
 
         int inputSize = 0;
@@ -48,6 +48,9 @@ public class Main {
             inputSize = 100_000;
         } else if (inputSizeSelection.equalsIgnoreCase("E")) {
             inputSize = 1_000_000;
+        } else if (inputSizeSelection.equalsIgnoreCase("F")) {
+            inputSize =5;
+
         }
 
         List<Integer> listToBeSorted = readFromTextFileAndCreateTheListToBeSorted(inputSize);
@@ -56,7 +59,7 @@ public class Main {
         algorithm.run(listToBeSorted);
         endTime = System.nanoTime();
         System.out.println("Total time for inputSize %d and algorithm %s".formatted(inputSize, algorithm.getName()));
-
+        System.out.println(endTime-startTime + " nanoseconds.");
 
     }
 

@@ -10,6 +10,8 @@ public class QuicksortRecursive implements AlgorithmsInterface {
 
     @Override
     public  List<Integer> run(List<Integer> listToBeSorted){
+
+        //Base case:
         if (listToBeSorted.size() <= 1) {
             return listToBeSorted;
         }

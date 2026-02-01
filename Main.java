@@ -1,84 +1,151 @@
-import java.lang.management.ManagementFactory;
-import java.lang.management.ThreadMXBean;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
 import java.util.*;
 
 public class Main {
+
     public static void main(String[] args) {
 
-        List<Integer> myList = new ArrayList<>();
-        myList.add(15);
-        myList.add(19);
-        myList.add(8);
-        myList.add(4);
-        myList.add(7);
-        myList.add(87);
-        myList.add(1);
-        myList.add(31);
-        myList.add(21);
+        Scanner scanner = new Scanner(System.in);
+        long startTime;
+        long endTime;
+        long duration;
 
 
-        long startTime = System.nanoTime();
-        System.out.println(quickSortRecursive(myList));
-        long endTime = System.nanoTime();
-        long duration = endTime - startTime;
+        System.out.println("Select algorithm type: \n A) Quicksort Recursive \n B) Quicksort Iterative \n C) Insertion Sort Recursive \n D) Insertion Sort Iterative: ");
+        String algoType = scanner.nextLine();
 
-        System.out.println("It took %d nanosec to sort with recursive quicksort algorithm".formatted(duration));
+
+        AlgorithmsInterface algorithm = null;
+        if(algoType.equalsIgnoreCase("A")){
+             algorithm = new QuicksortRecursive();
+        } else if(algoType.equalsIgnoreCase("B")){
+            algorithm = new QuicksortIterative();
+        } else if (algoType.equalsIgnoreCase("C")) {
+            algorithm = new InsertionSortRecursive();
+        } else if (algoType.equalsIgnoreCase("D")) {
+            algorithm = new InsertionSortIterative();
+        } else System.out.println("Enter valid response.");
+
+
+
+
+        System.out.println("Select input size: \n A) 100 \n B) 1.000 \n C) 10.000 \n D) 100.000 \n E) 1.000.000");
+        String inputSizeSelection = scanner.nextLine();
+
+        int inputSize = 0;
+
+        if(inputSizeSelection.equalsIgnoreCase("A")){
+            inputSize = 100;
+        } else if(inputSizeSelection.equalsIgnoreCase("B")){
+            inputSize = 1_000;
+        } else if (inputSizeSelection.equalsIgnoreCase("C")) {
+            inputSize = 10_000;
+        } else if (inputSizeSelection.equalsIgnoreCase("D")) {
+            inputSize = 100_000;
+        } else if (inputSizeSelection.equalsIgnoreCase("E")) {
+            inputSize = 1_000_000;
+        }
+
+        List<Integer> listToBeSorted = readFromTextFileAndCreateTheListToBeSorted(inputSize);
+
+        startTime = System.nanoTime();
+        algorithm.run(listToBeSorted);
+        endTime = System.nanoTime();
+        System.out.println("Total time for inputSize %d and algorithm %s".formatted(inputSize, algorithm.getName()));
+
+
+
+
+
+
+
+        if (algoType.equalsIgnoreCase("A")) {
+            System.out.println("Select input size: \n A) 100 \n B) 1.000 \n C) 10.000 \n D) 100.000 \n E) 1.000.000");
+            String inputSelection = scanner.nextLine().toUpperCase();
+
+            int inputSize = 0;
+            switch (inputSelection) {
+                case "A":
+                    inputSize = 100;
+                    break;
+
+                case "B":
+                    inputSize = 1_000;
+                    break;
+
+                case "C":
+                    inputSize = 10_000;
+                    break;
+
+                case "D":
+                    inputSize = 100_000;
+                    break;
+
+                case "E":
+                    inputSize = 1_000_000;
+                    break;
+            }
+
+            startTime = System.nanoTime();
+            System.out.println("The sorted list: " + quickSortRecursive(readFromTextFileAndCreateTheListToBeSorted(inputSize)));
+            endTime = System.nanoTime();
+            duration = endTime - startTime;
+            System.out.println("It took %d nanoseconds to run this algorithm".formatted(duration));
+
+        } else if (algoType.equalsIgnoreCase("B")) {
+            System.out.println("Select input size: \n A) 100 \n B) 1.000 \n C) 10.000 \n D) 100.000 \n E) 1.000.000");
+            String inputSelection = scanner.nextLine().toUpperCase();
+
+            switch (inputSelection) {
+                case "A":
+
+                    break;
+                case "B":
+
+                    break;
+                case "C":
+
+                case "D":
+
+                case "E":
+
+            }
+
+        } else if (algoType.equalsIgnoreCase("C")) {
+
+        } else if (algoType.equalsIgnoreCase("D")) {
+
+        } else System.out.println("Enter a valid option.");
+
 
     }
 
+    // ---------- Helper Methods ----------
 
-    public static List<Integer> quickSortRecursive(List<Integer> listToBeSorted) {
+    public static List<Integer> readFromTextFileAndCreateTheListToBeSorted(int inputSize) {
 
-        if (listToBeSorted.size() <= 1) {
-            return listToBeSorted;
+        List<Integer> listToBeSorted = new ArrayList<>();
+        BufferedReader bufferedReader = null;
+        try {
+            bufferedReader = new BufferedReader(new FileReader("Seminar 1 - File with random numbers.txt"));
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
         }
 
-        Integer pivot;
-
-        List<Integer> smallerThanPivot = new ArrayList<>();
-        List<Integer> sameAsPivot = new ArrayList<>();
-        List<Integer> largerThanPivot = new ArrayList<>();
-
-        // -----> Last item on the list as pivot:
-        // pivot = listToBeSorted.get(listToBeSorted.size() -1);
-
-        // -----> Random pivot:
-        // Random random = new Random();
-        // pivot = listToBeSorted.get(random.nextInt(listToBeSorted.size()));
-
-
-        // -----> Median of three as pivot:
-        Integer firstElement = listToBeSorted.get(0);
-        Integer lastElement = listToBeSorted.get(listToBeSorted.size() - 1);
-        Integer middleElement = listToBeSorted.get(listToBeSorted.size() / 2);
-
-        List<Integer> threeToFindMedian = new ArrayList<>();
-        threeToFindMedian.add(firstElement);
-        threeToFindMedian.add(lastElement);
-        threeToFindMedian.add(middleElement);
-
-        Collections.sort(threeToFindMedian);
-        System.out.println("The three items to find the median are here as sorted: " + threeToFindMedian);
-        pivot = threeToFindMedian.get(1);
-
-        System.out.println("pivot is: " + pivot);
-
-        for (Integer element : listToBeSorted) {
-            if (element < pivot) {
-                smallerThanPivot.add(element);
-            } else if (element > pivot) {
-                largerThanPivot.add(element);
-            } else sameAsPivot.add(element);
+        try {
+            String line;
+            for (int i = 0; i <= inputSize; i++) {
+                line = bufferedReader.readLine();
+                listToBeSorted.add(Integer.valueOf(line));
+            }
+        } catch (IOException e) {
+            System.out.println("IO exception occurred.");
         }
-
-
-        List<Integer> quicksortRecursivelySortedList = new ArrayList<>();
-        quicksortRecursivelySortedList.addAll(quickSortRecursive(smallerThanPivot));
-        quicksortRecursivelySortedList.addAll(sameAsPivot);
-        quicksortRecursivelySortedList.addAll(quickSortRecursive(largerThanPivot));
-
-        return quicksortRecursivelySortedList;
-
-
+        return listToBeSorted;
     }
+
 }

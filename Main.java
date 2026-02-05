@@ -12,7 +12,6 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         long startTime;
         long endTime;
-        long duration;
 
 
         System.out.println("Select algorithm type: \n A) Quicksort Recursive \n B) Quicksort Iterative \n C) Insertion Sort Recursive \n D) Insertion Sort Iterative: ");
@@ -58,7 +57,7 @@ public class Main {
         startTime = System.nanoTime();
         algorithm.run(listToBeSorted);
         endTime = System.nanoTime();
-        System.out.println("Total time for inputSize %d and algorithm %s".formatted(inputSize, algorithm.getName()));
+        System.out.println("Total time for inputSize %d and algorithm %s is:".formatted(inputSize, algorithm.getName()));
         System.out.println(endTime-startTime + " nanoseconds.");
 
     }

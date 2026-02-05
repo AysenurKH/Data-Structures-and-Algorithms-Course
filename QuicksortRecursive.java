@@ -69,6 +69,7 @@ public class QuicksortRecursive implements AlgorithmsInterface {
         quicksortRecursivelySortedList.addAll(sameAsPivot);
         quicksortRecursivelySortedList.addAll(run(largerThanPivot));
 
+        System.out.println("sorted list: " + listToBeSorted);
         return quicksortRecursivelySortedList;
     }
 

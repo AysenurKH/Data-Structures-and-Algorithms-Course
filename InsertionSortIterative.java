@@ -12,7 +12,6 @@ public class InsertionSortIterative implements AlgorithmsInterface {
     @Override
     public List<Integer> run(List<Integer> listToBeSorted) {
 
-        System.out.println("unsorted list:" + listToBeSorted);
 
         List<Integer> temp = new ArrayList<>();
 

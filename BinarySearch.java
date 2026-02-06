@@ -3,33 +3,39 @@ import java.util.List;
 public class BinarySearch {
 
 
-    public static boolean binarySearchMethod(Integer element, List<Integer> listToBeSearched){
+    public static boolean binarySearchMethod(Integer element, List<Integer> listToBeSearched) {
 
-    // compareTo() compares the current obj with the obj sent as a parameter
-        int low = 0;
-        int high = listToBeSearched.size() - 1;
 
-        while (low <= high) {
-
-            int mid = (low + high) / 2;
-
-            // could this be my base case?
-            if(listToBeSearched.get(mid) == element) {
-                return true;
-            }
-
-            if (listToBeSearched.get(mid) > element) {
-                high = mid;
-                mid = mid / 2;
-                binarySearchMethod(element, listToBeSearched);
-            }
-
-            if (listToBeSearched.get(mid) < element) {
-                low = mid;
-                mid = (low + high) / 2;
-                binarySearchMethod(element, listToBeSearched);
-            }
+        //base case:
+        if (listToBeSearched.isEmpty()) {
+            return false;
         }
-    return false;
+
+        int indexOfTheMiddleElementInTheList = listToBeSearched.size() / 2;
+        Integer middleElement = listToBeSearched.get(indexOfTheMiddleElementInTheList);
+
+
+        System.out.println("List to be searched: " + listToBeSearched);
+        System.out.println("Looking for the number: " + element);
+
+        System.out.println("-------------------------");
+
+        // base case for the other possiblity:
+        if (middleElement == element) {
+            return true;
+        }
+
+        //[0..........mid ......... last]
+        // checking the left half of the list: we only check from [0.......mid]
+        if (middleElement > element) {
+            //.subList(x, y) -> check the list from index x to index y. Including x, excluding y. Smaller version.
+            return binarySearchMethod(element, listToBeSearched.subList(0, indexOfTheMiddleElementInTheList));
+        } else {
+            //checking the right half of the list: mid [mid+1 ........ last]
+            return binarySearchMethod(element, listToBeSearched.subList(indexOfTheMiddleElementInTheList + 1, listToBeSearched.size()));
+        }
+
     }
 }
+
+

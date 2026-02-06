@@ -51,6 +51,7 @@ public class Main {
         }
 
         List<Integer> listToBeSorted = readFromTextFileAndCreateTheListToBeSorted(inputSize);
+        System.out.println("Unsorted list: " + listToBeSorted);
         List<Integer> sortedList = new ArrayList<>();
 
         startTime = System.nanoTime();
@@ -72,7 +73,7 @@ public class Main {
             long endTimeBinarySearch = System.nanoTime();
             if (resultOfTheSearch) {
                 System.out.println("Number exists in the list");
-                System.out.println("Total binary search time for inputSize %d and sorting algorithm %s is:".formatted(inputSize, algorithm.getName()));
+                System.out.println("Total binary search time for input size %d and sorting algorithm %s is:".formatted(inputSize, algorithm.getName()));
                 System.out.println(endTimeBinarySearch-startTimeBinarySearch);
 
             } else {

@@ -50,18 +50,18 @@ public class QuicksortIterative implements AlgorithmsInterface {
             // --- choosing the pivot ---
 
             // -----> Last item on the list as pivot:
-            pivot = listToBeSorted.get(end);
+            //pivot = listToBeSorted.get(end);
 
 
             // -----> Random pivot:
-/*
+
                 // we add +1 to make sure the last item is also included (amount of indices in the range):
                 // +start because we want  to count from index start, not 0:
 
                 Random random = new Random();
                 int pivotIndex = start + random.nextInt(end - start + 1);
                 pivot = listToBeSorted.get(pivotIndex);
-*/
+
 
 
             // -----> Median of three as pivot:
@@ -116,6 +116,5 @@ public class QuicksortIterative implements AlgorithmsInterface {
                 stack.push(new int[] {left, end});
             }
         }
-        System.out.println("sorted list: " + listToBeSorted);
     return listToBeSorted;}
 }

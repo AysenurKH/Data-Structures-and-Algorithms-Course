@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class QuicksortRecursive implements AlgorithmsInterface {
 
@@ -25,19 +27,19 @@ public class QuicksortRecursive implements AlgorithmsInterface {
 
 
         // -----> Last item on the list as pivot:
-        pivot = listToBeSorted.get(listToBeSorted.size() -1);
+        //pivot = listToBeSorted.get(listToBeSorted.size() -1);
 
 
 
         // -----> Random pivot:
-        // Random random = new Random();
-        // pivot = listToBeSorted.get(random.nextInt(listToBeSorted.size()));
+         Random random = new Random();
+         pivot = listToBeSorted.get(random.nextInt(listToBeSorted.size()));
 
 
 
 
         // -----> Median of three as pivot:
-        /*
+/*
         Integer firstElement = listToBeSorted.get(0);
         Integer lastElement = listToBeSorted.get(listToBeSorted.size() - 1);
         Integer middleElement = listToBeSorted.get(listToBeSorted.size() / 2);
@@ -70,7 +72,6 @@ public class QuicksortRecursive implements AlgorithmsInterface {
         quicksortRecursivelySortedList.addAll(sameAsPivot);
         quicksortRecursivelySortedList.addAll(run(largerThanPivot));
 
-        System.out.println("sorted list: " + quicksortRecursivelySortedList);
         return quicksortRecursivelySortedList;
     }
 

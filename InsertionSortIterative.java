@@ -23,15 +23,16 @@ public class InsertionSortIterative implements AlgorithmsInterface {
             int j = i - 1;
             //System.out.println("i is %d".formatted(i));
             //System.out.println("j is %d".formatted(j));
-
+            if (i % 1000 == 0){
+                System.out.println(i + ": " + keyElement);
+            }
             while (j >= 0 && listToBeSorted.get(j) > keyElement) {
+
                 listToBeSorted.set(j+1, listToBeSorted.get(j));
                 j = j - 1;
             }
             listToBeSorted.set(j+1, keyElement);
-            //System.out.println(listToBeSorted);
         }
-        System.out.println("sorted list: " + listToBeSorted);
         return listToBeSorted;
     }
 

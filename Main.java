@@ -51,12 +51,13 @@ public class Main {
         }
 
         List<Integer> listToBeSorted = readFromTextFileAndCreateTheListToBeSorted(inputSize);
-        System.out.println("Unsorted list: " + listToBeSorted);
+        //System.out.println("Unsorted list: " + listToBeSorted);
         List<Integer> sortedList = new ArrayList<>();
 
         startTime = System.nanoTime();
         sortedList = algorithm.run(listToBeSorted);
         endTime = System.nanoTime();
+        System.out.println(sortedList);
         System.out.println("Total time for inputSize %d and algorithm %s is:".formatted(inputSize, algorithm.getName()));
         System.out.println(endTime - startTime + " nanoseconds.");
 
@@ -98,7 +99,7 @@ public class Main {
 
         try {
             String line;
-            for (int i = 0; i <= inputSize; i++) {
+            for (int i = 0; i < inputSize; i++) {
                 line = bufferedReader.readLine();
                 listToBeSorted.add(Integer.valueOf(line));
             }

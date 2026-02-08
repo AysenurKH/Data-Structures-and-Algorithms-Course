@@ -78,6 +78,8 @@ public class Main {
                 System.out.println(endTimeBinarySearch-startTimeBinarySearch);
 
             } else {
+                System.out.println("Total binary search time for input size %d and sorting algorithm %s is:".formatted(inputSize, algorithm.getName()));
+                System.out.println(endTimeBinarySearch-startTimeBinarySearch);
                 System.out.println("Number does NOT exist in the list");
             }
 

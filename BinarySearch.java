@@ -14,12 +14,12 @@ public class BinarySearch {
         int indexOfTheMiddleElementInTheList = listToBeSearched.size() / 2;
         Integer middleElement = listToBeSearched.get(indexOfTheMiddleElementInTheList);
 
-
+/*
         System.out.println("List to be searched: " + listToBeSearched);
         System.out.println("Looking for the number: " + element);
 
         System.out.println("-------------------------");
-
+*/
         // base case for the other possiblity:
         if (middleElement == element) {
             return true;

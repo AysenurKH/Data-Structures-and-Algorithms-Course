@@ -2,8 +2,8 @@ import java.util.Stack;
 
 public class QueueWithTwoStacks {
 
-    Stack<Object> stackOne = new Stack<>();
-    Stack<Object> stackTwo = new Stack<>();
+    private Stack<Object> stackOne = new Stack<>();
+    private Stack<Object> stackTwo = new Stack<>();
 
     public void enqueue(Object x) {
 

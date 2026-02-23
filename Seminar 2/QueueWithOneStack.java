@@ -86,6 +86,19 @@ public class QueueWithOneStack {
         return result;
     }
 
+    public Object front(){
+        if (stack.isEmpty()){
+            System.out.println("Queue (s1) is empty, nothing in the front!");
+            throw new RuntimeException("Queue is empty");
+        } else {
+            return stack.peek();
+        }
+    }
+
+    public int size(){
+        return stack.size();
+    }
+
 
 
 

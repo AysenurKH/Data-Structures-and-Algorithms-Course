@@ -41,5 +41,18 @@ public class StackWithTwoQueues {
         return removedItem;
     }
 
+    public Object top(){
+        if (queueOne.isEmpty()){
+            System.out.println("Stack(q1) is empty, nothing at the top of the stack!");
+            throw new RuntimeException("Stack empty");
+        } else {
+            return queueOne.peek();
+        }
+    }
+
+    public int size(){
+        return queueOne.size();
+    }
+
 
 }

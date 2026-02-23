@@ -58,4 +58,17 @@ public class StackWithOneQueue {
 
     }
 
+    public Object top(){
+        if (queue.isEmpty()){
+            System.out.println("The stack is empty, nothing at the top!");
+            throw new RuntimeException("Empty stack!");
+        } else {
+            return queue.peek();
+        }
+    }
+
+    public int size() {
+        return queue.size();
+    }
+
 }

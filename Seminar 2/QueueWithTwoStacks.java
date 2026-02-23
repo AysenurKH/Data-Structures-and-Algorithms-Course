@@ -2,9 +2,11 @@ import java.util.Stack;
 
 public class QueueWithTwoStacks {
 
+    //s1 main, s2 temp
     private Stack<Object> stackOne = new Stack<>();
     private Stack<Object> stackTwo = new Stack<>();
 
+    // O(n)
     public void enqueue(Object x) {
 
         /*
@@ -34,6 +36,7 @@ public class QueueWithTwoStacks {
         }
     }
 
+    // O(1)
     public void dequeue(){
         if (stackOne.isEmpty()){
             System.out.println("Queue (stackOne) is empty. Trying to remove items --> Underflow");
@@ -41,6 +44,19 @@ public class QueueWithTwoStacks {
             stackOne.pop();
         }
 
+    }
+
+    public Object front(){
+        if (stackOne.isEmpty()){
+            System.out.println("Queue (s1) is empty, nothing in the front!");
+            throw new RuntimeException("Queue is empty");
+        } else {
+            return stackOne.peek();
+        }
+    }
+
+    public int size(){
+        return stackOne.size();
     }
 
 }

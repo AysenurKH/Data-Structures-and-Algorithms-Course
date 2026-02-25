@@ -12,17 +12,13 @@ public class MyNode {
      */
 
 
-    public MyNode(String name, MyNode nextNodesAddress){
+    public MyNode(String name, MyNode nextNodesAddress) {
         this.name = name;
         this.nextNodesAddress = nextNodesAddress;
     }
 
     //Constructor for the end node.
-    public MyNode (String name){
-        this.name = name;
-    }
-
-    public void setName(String name) {
+    public MyNode(String name) {
         this.name = name;
     }
 
@@ -38,9 +34,4 @@ public class MyNode {
         return nextNodesAddress;
     }
 
-    //    @Override
-//    public String toString(){
-//        String nameField= "Current node name field: %s".formatted(name);
-//        return nameField + "\n" ;
-//    }
 }

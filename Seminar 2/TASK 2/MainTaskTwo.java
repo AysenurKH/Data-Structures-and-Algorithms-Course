@@ -18,10 +18,10 @@ public class MainTaskTwo {
         MyNode fourthNode = new MyNode("D");
 
         MyLinkedList myLinkedList = new MyLinkedList();
-        myLinkedList.setHeadNode(firstNode);
+        myLinkedList.addNodeToTail(firstNode);
         myLinkedList.addNodeToTail(secondNode);
         myLinkedList.addNodeToTail(thirdNode);
-        myLinkedList.setTailNode(fourthNode);
+        myLinkedList.addNodeToTail(fourthNode);
 
         myLinkedList.printLinkedList();
 

@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="Did Josephus's problem with an ArrayList and my own LinkedList implementation.&#10;&#10;Added size() method to my LinkedList implementation.">
+    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="Did Josephus's problem with an ArrayList and iterator. 3/4">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TASK 3/Josephus.java" beforeDir="false" afterPath="$PROJECT_DIR$/TASK 3/Josephus.java" afterDir="false" />
     </list>
@@ -80,7 +80,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1772010641622</updated>
-      <workItem from="1772010643826" duration="33037000" />
+      <workItem from="1772010643826" duration="33667000" />
     </task>
     <task id="LOCAL-00001" summary="Done with TASK 1.">
       <option name="closed" value="true" />
@@ -122,7 +122,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772108213976</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Did Josephus's problem with an ArrayList and iterator. 3/4">
+      <option name="closed" value="true" />
+      <created>1772113438256</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1772113438256</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -145,7 +153,8 @@
     <MESSAGE value="-" />
     <MESSAGE value="Done with task 2." />
     <MESSAGE value="Did Josephus's problem with an ArrayList and my own LinkedList implementation.&#10;&#10;Added size() method to my LinkedList implementation." />
-    <option name="LAST_COMMIT_MESSAGE" value="Did Josephus's problem with an ArrayList and my own LinkedList implementation.&#10;&#10;Added size() method to my LinkedList implementation." />
+    <MESSAGE value="Did Josephus's problem with an ArrayList and iterator. 3/4" />
+    <option name="LAST_COMMIT_MESSAGE" value="Did Josephus's problem with an ArrayList and iterator. 3/4" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
+import java.util.*;
 
 public class Josephus {
 
@@ -107,6 +104,43 @@ public class Josephus {
         Integer soleSurvivor = list.get(0);
 
         return soleSurvivor;
+    }
+
+    public int josephusLinkedListIterator(int numberOfPeople, int numberOfPasses){
+        LinkedList<Integer> linkedList = new LinkedList<>();
+        ListIterator<Integer> iterator = linkedList.listIterator();
+
+        // populating the list same as before:
+        for(int i=0; i <= numberOfPeople; i++){
+            linkedList.add(i);
+        }
+
+        while (linkedList.size() >1){
+
+            //moving forward in the list numberOfPasses time to land on the person to remove
+            for(int i=0; i < numberOfPasses; i++){
+
+                //checkin if there is a next element in the list where the iterator is pointing at
+                // if not we "wrap around" the list aka start over.
+                // iterator starts BEFORE the first element, when we call next() it goes to the firs element
+                if (!iterator.hasNext()){
+                    iterator = linkedList.listIterator();
+                }
+                // "Returns the next element in the list and advances the cursor position." doc.
+                iterator.next();
+            }
+
+            //"Removes from the list the last element that was returned by next() or previous()" doc.
+            // removing the person we point at after int "numberOfPasses"
+            iterator.remove();
+            //in case of removing the last person in the list we wrap over to the start of the list
+            if(!iterator.hasNext()){
+                iterator = linkedList.listIterator();
+            }
+        }
+
+
+        return 0;
     }
 
 

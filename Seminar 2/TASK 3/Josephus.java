@@ -138,9 +138,9 @@ public class Josephus {
                 iterator = linkedList.listIterator();
             }
         }
+        Integer soleSurvivor = linkedList.get(0);
 
-
-        return 0;
+        return soleSurvivor;
     }
 
 

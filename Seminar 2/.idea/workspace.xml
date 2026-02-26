@@ -4,8 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="-">
+    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="Done with task 2.">
+      <change afterPath="$PROJECT_DIR$/TASK 3/Josephus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/TASK 3/MainTaskThree.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Seminar 2.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Seminar 2.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TASK 2/MainTaskTwo.java" beforeDir="false" afterPath="$PROJECT_DIR$/TASK 2/MainTaskTwo.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/TASK 2/MyLinkedList.java" beforeDir="false" afterPath="$PROJECT_DIR$/TASK 2/MyLinkedList.java" afterDir="false" />
     </list>
@@ -81,7 +84,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1772010641622</updated>
-      <workItem from="1772010643826" duration="24489000" />
+      <workItem from="1772010643826" duration="28756000" />
     </task>
     <task id="LOCAL-00001" summary="Done with TASK 1.">
       <option name="closed" value="true" />
@@ -107,7 +110,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772050379548</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Done with task 2.">
+      <option name="closed" value="true" />
+      <created>1772056020241</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1772056020241</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -128,7 +139,8 @@
     <MESSAGE value="Done with TASK 1." />
     <MESSAGE value="Starting task 2, created file structure." />
     <MESSAGE value="-" />
-    <option name="LAST_COMMIT_MESSAGE" value="-" />
+    <MESSAGE value="Done with task 2." />
+    <option name="LAST_COMMIT_MESSAGE" value="Done with task 2." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

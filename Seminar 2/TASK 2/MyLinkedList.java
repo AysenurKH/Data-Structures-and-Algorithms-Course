@@ -81,6 +81,19 @@ public class MyLinkedList {
         currentNode.setNextNodesAddress(currentNode.getNextNodesAddress().getNextNodesAddress());
     }
 
+    public int size(){
+        // A -> B -> C -> D
+        MyNode current = headNode;
+
+        int size = 0;
+
+        while(!(current==null)){
+            current= current.getNextNodesAddress(); //b c d null
+            size++; //1 2 3 4
+        }
+        return size;
+    }
+
 
     public void printLinkedList() {
 

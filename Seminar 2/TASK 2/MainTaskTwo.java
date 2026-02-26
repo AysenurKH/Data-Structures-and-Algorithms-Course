@@ -24,6 +24,7 @@ public class MainTaskTwo {
         myLinkedList.addNodeToTail(fourthNode);
 
         myLinkedList.printLinkedList();
+        System.out.println(myLinkedList.size());
 
         //System.out.println(myLinkedList.getTailNode().name);
     }

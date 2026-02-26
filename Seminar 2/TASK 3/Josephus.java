@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 
 public class Josephus {
 
@@ -64,6 +66,47 @@ public class Josephus {
         int result = Integer.parseInt(soleSurvivor.getName());
 
         return result;
+    }
+
+
+    public int josephusArrayListIterator(int numberOfPeople, int numberOfPasses){
+
+        List<Integer> list = new ArrayList<>();
+        // fetching an iterator from the arraylist object which has access to the private iterator class, apparently.
+        // think of it as a cursor that points. "Returns a list iterator over the elements in this list" doc.
+        ListIterator<Integer> iterator = list.listIterator();
+
+        // populating the list same as before:
+        for(int i=0; i <= numberOfPeople; i++){
+            list.add(i);
+        }
+
+        //while there are more than 1 people to check:
+        while (list.size() >1){
+
+            //moving forward in the list numberOfPasses time to land on the person to remove
+            for(int i=0; i < numberOfPasses; i++){
+                //checkin if there is a next element in the list where the iterator is pointing at
+                // if not we "wrap around" the list aka start over.
+                // iterator starts BEFORE the first element, when we call next() it goes to the firs element
+                if (!iterator.hasNext()){
+                    iterator = list.listIterator();
+                }
+                // "Returns the next element in the list and advances the cursor position." doc.
+                iterator.next();
+            }
+
+            //"Removes from the list the last element that was returned by next() or previous()" doc.
+            // removing the person we point at after int "numberOfPasses"
+            iterator.remove();
+            //in case of removing the last person in the list we wrap over to the start of the list
+            if(!iterator.hasNext()){
+                iterator = list.listIterator();
+            }
+        }
+        Integer soleSurvivor = list.get(0);
+
+        return soleSurvivor;
     }
 
 

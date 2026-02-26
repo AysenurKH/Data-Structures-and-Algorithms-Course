@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="Did Josephus's problem with:&#10;&#10;arraylist,&#10;arraylist + iterator,&#10;my own linked list implementation,&#10;linked list + iterator.&#10;&#10;4/4&#10;&#10;-fixed a small error">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TASK 3/MainTaskThree.java" beforeDir="false" afterPath="$PROJECT_DIR$/TASK 3/MainTaskThree.java" afterDir="false" />
-    </list>
+    <list default="true" id="e8b20f5c-02fa-4521-8365-acbf6786bea1" name="Changes" comment="Preparing main method." />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -80,7 +77,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1772010641622</updated>
-      <workItem from="1772010643826" duration="35597000" />
+      <workItem from="1772010643826" duration="36539000" />
     </task>
     <task id="LOCAL-00001" summary="Done with TASK 1.">
       <option name="closed" value="true" />
@@ -146,7 +143,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772114353515</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Preparing main method.">
+      <option name="closed" value="true" />
+      <created>1772117255164</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1772117255177</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -172,7 +177,8 @@
     <MESSAGE value="Did Josephus's problem with an ArrayList and iterator. 3/4" />
     <MESSAGE value="Did Josephus's problem with:&#10;&#10;arraylist,&#10;arraylist + iterator,&#10;my own linked list implementation,&#10;linked list + iterator.&#10;&#10;4/4" />
     <MESSAGE value="Did Josephus's problem with:&#10;&#10;arraylist,&#10;arraylist + iterator,&#10;my own linked list implementation,&#10;linked list + iterator.&#10;&#10;4/4&#10;&#10;-fixed a small error" />
-    <option name="LAST_COMMIT_MESSAGE" value="Did Josephus's problem with:&#10;&#10;arraylist,&#10;arraylist + iterator,&#10;my own linked list implementation,&#10;linked list + iterator.&#10;&#10;4/4&#10;&#10;-fixed a small error" />
+    <MESSAGE value="Preparing main method." />
+    <option name="LAST_COMMIT_MESSAGE" value="Preparing main method." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

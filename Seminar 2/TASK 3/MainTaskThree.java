@@ -42,14 +42,21 @@ public class MainTaskThree {
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusArrayList(1000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 1000 and ArrayList solution is:");
+            System.out.println("Total runtime for inputSize 1.000 and ArrayList solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusArrayList(10000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 10000 and ArrayList solution is:");
+            System.out.println("Total runtime for inputSize 10.000 and ArrayList solution is:");
+            System.out.println(timeAfterRunning - timeBeforeRunning);
+            System.out.println("\n");
+
+            timeBeforeRunning = System.currentTimeMillis();
+            Josephus.josephusArrayList(100000, numberOfPasses);
+            timeAfterRunning = System.currentTimeMillis();
+            System.out.println("Total runtime for inputSize 100.000 and ArrayList solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
@@ -65,14 +72,21 @@ public class MainTaskThree {
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusArrayListIterator(1000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 1000 and ArrayList + Iterator solution is:");
+            System.out.println("Total runtime for inputSize 1.000 and ArrayList + Iterator solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusArrayListIterator(10000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 10000 and ArrayList + Iterator solution is:");
+            System.out.println("Total runtime for inputSize 10.000 and ArrayList + Iterator solution is:");
+            System.out.println(timeAfterRunning - timeBeforeRunning);
+            System.out.println("\n");
+
+            timeBeforeRunning = System.currentTimeMillis();
+            Josephus.josephusArrayListIterator(100000, numberOfPasses);
+            timeAfterRunning = System.currentTimeMillis();
+            System.out.println("Total runtime for inputSize 100.000 and ArrayList + Iterator solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
@@ -88,14 +102,21 @@ public class MainTaskThree {
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusMyLinkedList(1000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 1000 and Custom LinkedList solution is:");
+            System.out.println("Total runtime for inputSize 1.000 and Custom LinkedList solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusMyLinkedList(10000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 10000 and Custom LinkedList solution is:");
+            System.out.println("Total runtime for inputSize 10.000 and Custom LinkedList solution is:");
+            System.out.println(timeAfterRunning - timeBeforeRunning);
+            System.out.println("\n");
+
+            timeBeforeRunning = System.currentTimeMillis();
+            Josephus.josephusMyLinkedList(100000, numberOfPasses);
+            timeAfterRunning = System.currentTimeMillis();
+            System.out.println("Total runtime for inputSize 100.000 and Custom LinkedList solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
@@ -111,14 +132,21 @@ public class MainTaskThree {
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusLinkedListIterator(1000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 1000 and LinkedList + Iterator solution is:");
+            System.out.println("Total runtime for inputSize 1.000 and LinkedList + Iterator solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 
             timeBeforeRunning = System.currentTimeMillis();
             Josephus.josephusLinkedListIterator(10000, numberOfPasses);
             timeAfterRunning = System.currentTimeMillis();
-            System.out.println("Total runtime for inputSize 10000 and LinkedList + Iterator solution is:");
+            System.out.println("Total runtime for inputSize 10.000 and LinkedList + Iterator solution is:");
+            System.out.println(timeAfterRunning - timeBeforeRunning);
+            System.out.println("\n");
+
+            timeBeforeRunning = System.currentTimeMillis();
+            Josephus.josephusLinkedListIterator(100000, numberOfPasses);
+            timeAfterRunning = System.currentTimeMillis();
+            System.out.println("Total runtime for inputSize 100.000 and LinkedList + Iterator solution is:");
             System.out.println(timeAfterRunning - timeBeforeRunning);
             System.out.println("\n");
 

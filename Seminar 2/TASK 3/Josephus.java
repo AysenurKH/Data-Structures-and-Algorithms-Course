@@ -3,7 +3,7 @@ import java.util.*;
 public class Josephus {
 
 
-    public int josephusArrayList(int numberOfPeople, int numberOfPasses){
+    public static int josephusArrayList(int numberOfPeople, int numberOfPasses){
         List<Integer> list = new ArrayList<>();
 
         // Populating the list for every person
@@ -38,7 +38,7 @@ public class Josephus {
     return soleSurvivor;}
 
 
-    public int josephusMyLinkedList(int numberOfPeople, int numberOfPasses){
+    public static int josephusMyLinkedList(int numberOfPeople, int numberOfPasses){
         MyLinkedList linkedList = new MyLinkedList();
 
         /*
@@ -66,17 +66,18 @@ public class Josephus {
     }
 
 
-    public int josephusArrayListIterator(int numberOfPeople, int numberOfPasses){
+    public static int josephusArrayListIterator(int numberOfPeople, int numberOfPasses){
 
         List<Integer> list = new ArrayList<>();
         // fetching an iterator from the arraylist object which has access to the private iterator class, apparently.
         // think of it as a cursor that points. "Returns a list iterator over the elements in this list" doc.
-        ListIterator<Integer> iterator = list.listIterator();
 
         // populating the list same as before:
         for(int i=0; i <= numberOfPeople; i++){
             list.add(i);
         }
+
+        ListIterator<Integer> iterator = list.listIterator();
 
         //while there are more than 1 people to check:
         while (list.size() >1){
@@ -106,14 +107,15 @@ public class Josephus {
         return soleSurvivor;
     }
 
-    public int josephusLinkedListIterator(int numberOfPeople, int numberOfPasses){
+    public static int josephusLinkedListIterator(int numberOfPeople, int numberOfPasses){
         LinkedList<Integer> linkedList = new LinkedList<>();
-        ListIterator<Integer> iterator = linkedList.listIterator();
 
         // populating the list same as before:
         for(int i=0; i <= numberOfPeople; i++){
             linkedList.add(i);
         }
+
+        ListIterator<Integer> iterator = linkedList.listIterator();
 
         while (linkedList.size() >1){
 

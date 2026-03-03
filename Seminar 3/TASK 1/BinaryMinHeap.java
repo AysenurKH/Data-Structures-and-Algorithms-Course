@@ -1,0 +1,181 @@
+public class BinaryMinHeap {
+
+    /*
+    Tree structures in Arrays are called heaps.
+    Array represented as ---> Tree = Heap
+
+    In the lecture we learned:
+    Heaps start at index 1.
+
+    with parent i:
+        - left child = 2i +1
+        - right child = 2i
+    with child j:
+        - parent = j/2 (int division)
+
+    BUT Java arrays start at index 0, so to make things easier we will use:
+
+    heaps start at index 0.
+
+    with parent i:
+        - left child = 2i + 1
+        - right child = 2i + 2
+    with child j:
+        - parent = (j-1) / 2
+
+
+
+    Minimum Heap = The one with the smallest value has the highest priority.
+    value of parent < value of children
+    insert O(logn)
+    deleteMin O(logn)
+
+    Heapify up used after insertion. New node is added to the end and swapped with its parent iteratively until the head node is restored.
+    Heapify down used after removing the root. the last node replaces the root then swapped with its smallest child iteratively.
+     */
+
+    private int[] heapArray;
+    private int size;
+
+    public BinaryMinHeap(int capacityOfHeapArray) {
+        heapArray = new int[capacityOfHeapArray];
+        size = 0;
+    }
+
+    public int parentNode(int child){
+        return (child-1)/2;
+    }
+
+    public int rightChildNode(int parent){
+        return 2*parent +2;
+    }
+
+    public int leftChildNode (int parent){
+        return 2*parent +1;
+    }
+
+    // Swaps the position of two nodes in the heap.
+    public void swapping(int a, int b){
+        int temporary = heapArray[a];
+        heapArray[a] = heapArray[b];
+        heapArray[b] = temporary;
+    }
+
+
+
+    /*
+    Algorithm 1 - task a
+     */
+
+
+    /*
+    Starting from the newly inserted node we compare it to the parent.
+    If the child < parent; we swap them.
+    We heapify up AKA climb up the tree adn repeat the process.
+
+
+    heapifyUp() has O(logn) time complexity because it moves elements 1 level up. it is a binary tree structure.
+    start from the index and climb up the tree until the tree is restored as minheap
+    */
+    public void heapifyUp(int index){
+
+        while(index > 0 && heapArray[index] < heapArray[parentNode(index)]) {
+            swapping(index, parentNode(index));
+            index = parentNode(index);
+        }
+    }
+
+    // has O(logn) time complexity as well bc it calls heapifyUp(), the others are constant time.
+    public void insert(int value){
+        // add value to the heapArray
+        heapArray[size] = value;
+        //start from the newly added element and climb up the tree until the tree is restored as minheap
+        heapifyUp(size);
+        size++;
+    }
+
+
+
+
+    // restoring minheap properties by moving a node down in the tree
+    // O(logn) -> moves elements one level down just like heapifyUp
+    public void heapifyDown(int index){
+
+        /* continue while the node has at least one left child bc in a complete binary tree
+        if left child exists then node is not a leaf; if left child does not exist then it is a leaf so we stop
+        */
+        while (leftChildNode(index) < size) {
+
+            // we just assume left is the smaller one
+            int smallerChild = leftChildNode(index);
+
+            // then checking to sww ehich child is smaller
+            if (rightChildNode(index) < size && heapArray[rightChildNode(index)] < heapArray[leftChildNode(index)]) {
+                smallerChild = rightChildNode(index);
+            }
+
+            //we break out of the loop if the current node is smaller than both children else we swap the smallest child wit the current node
+            if (heapArray[index] <= heapArray[smallerChild]) {
+                break;
+            }
+
+            swapping(index, smallerChild);
+            index = smallerChild;
+        }
+
+
+    }
+
+    public int deleteMin() {
+        if (size == 0){
+            throw new RuntimeException();
+        }
+
+        // root node has the minimum value in minheap
+        int min = heapArray[0];
+        heapArray[0] = heapArray[size-1];
+        size--;
+
+        heapifyDown(0);
+        return min;
+    }
+
+    /*
+    Algorithm 2 - task b
+     */
+
+    /*
+    This is like the lecture slides building a heap algorithm 2.
+    We randomly stash the elements into a heap.
+    For all internal nodes (non leaf) we call heapifyDown to have hap order property
+    It has O(n) time complexity
+     */
+    public void buildHeap(int[] array) {
+        heapArray = array.clone();
+        size = array.length;
+
+        // (size/2 - 1) bc all nodes after this are leaves and leaves already have correct heap structure
+        // tha last internal node is at (n/2)-1
+        System.out.println("size= " + size);
+        System.out.println("start index= " + (size/2 -1));
+        for (int i = size/2 - 1; i >= 0; i++) {
+            //move the node down until the heap property is done
+            heapifyDown(i);
+        }
+    }
+
+
+    public void printHeapArray(){
+        for(int i= 0; i < size; i++){
+            System.out.println(heapArray[i] + " ");
+        }
+    }
+
+
+
+
+
+
+
+
+}

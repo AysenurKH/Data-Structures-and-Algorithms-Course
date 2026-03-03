@@ -158,7 +158,7 @@ public class BinaryMinHeap {
         // tha last internal node is at (n/2)-1
         System.out.println("size= " + size);
         System.out.println("start index= " + (size/2 -1));
-        for (int i = size/2 - 1; i >= 0; i++) {
+        for (int i = size/2 - 1; i >= 0; i--) {
             //move the node down until the heap property is done
             heapifyDown(i);
         }

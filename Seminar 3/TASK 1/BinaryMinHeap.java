@@ -126,7 +126,9 @@ public class BinaryMinHeap {
 
     }
 
+    // time complexity: O(logn)
     public int deleteMin() {
+        //O(1)
         if (size == 0){
             throw new RuntimeException();
         }
@@ -136,6 +138,7 @@ public class BinaryMinHeap {
         heapArray[0] = heapArray[size-1];
         size--;
 
+        //O(logn)
         heapifyDown(0);
         return min;
     }
@@ -156,8 +159,6 @@ public class BinaryMinHeap {
 
         // (size/2 - 1) bc all nodes after this are leaves and leaves already have correct heap structure
         // tha last internal node is at (n/2)-1
-        System.out.println("size= " + size);
-        System.out.println("start index= " + (size/2 -1));
         for (int i = size/2 - 1; i >= 0; i--) {
             //move the node down until the heap property is done
             heapifyDown(i);
@@ -171,11 +172,90 @@ public class BinaryMinHeap {
         }
     }
 
+    /*
+    TASK 1-c
+    Traversing through the heap.
+    PRE-ORDER: node, left, right
+    IN-ORDER: left, node, right
+    POST-ORDER: left, right, node
+    LEVEL-ORDER: visiting all nodes of a tree level by level, starting from root and moving left to right in each lvl.
+
+    Each traversal method visits every node once so the time complx. for all of the four are O(n)
+     */
+
+    public void preOrder(int index) {
+        if (index >= size) return;
+
+        //Node, left, right
+        System.out.print(heapArray[index] + " ");
+        preOrder(leftChildNode(index));
+        preOrder(rightChildNode(index));
+    }
 
 
+    public void inOrder(int index) {
+        if (index >= size) return;
+
+        // left, node, right
+        inOrder(leftChildNode(index));
+        System.out.print(heapArray[index] + " ");
+        inOrder(rightChildNode(index));
+    }
+
+    public void postOrder(int index) {
+        if (index >= size) return;
+
+        //left, right, node
+        postOrder(leftChildNode(index));
+        postOrder(rightChildNode(index));
+        System.out.print(heapArray[index] + " ");
+    }
+
+    public void levelOrder() {
+        //from root, level by level, starting from left to right in each level
+        for (int i = 0; i < size; i++) {
+            System.out.print(heapArray[i] + " ");
+        }
+    }
+
+    /*
+    TASK 1-d
+     */
+
+    public static long measureAlgorithm1(int[] array) {
+
+        BinaryMinHeap heap = new BinaryMinHeap(array.length);
+
+        long start = System.nanoTime();
+        for (int value : array) {
+            heap.insert(value);
+        }
+        long end = System.nanoTime();
+
+        return (end - start);
+    }
+
+    
+    public static long measureAlgorithm2(int[] data) {
+
+        BinaryMinHeap heap = new BinaryMinHeap(data.length);
+
+        long start = System.nanoTime();
+        heap.buildHeap(data);
+        long end = System.nanoTime();
+
+        return (end - start);
+    }
 
 
+    /*
+    TASK 1-e
 
+    both insert and deleteMin have the same time complexity of O(logn)
 
+    insert calls heapifyUp which has O(logn) tm.cplx. otherwise everything else in it has constant time
+    deleteMin calls heapifyDown which has O(logn) tm. cplx. and everything else in this method also has constant time
+
+     */
 
 }
